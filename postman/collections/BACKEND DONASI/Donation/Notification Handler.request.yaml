@@ -1,0 +1,23 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/donation/notification'
+order: 3000
+auth:
+  type: noauth
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "order_id": "TRX-SAMPLE1234",
+      "status_code": "200",
+      "gross_amount": "50000.00",
+      "signature_key": "invalid_signature_for_testing",
+      "transaction_status": "settlement",
+      "payment_type": "bank_transfer",
+      "fraud_status": "accept"
+    }

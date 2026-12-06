@@ -1,0 +1,24 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/profile'
+order: 2000
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: formdata
+  content:
+    - key: name
+      type: text
+      value: Mujahid Zulfadly
+    - key: avatar
+      type: file
+      src: ''
+      disabled: true
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Update profile berhasil (201)', function () {
+          pm.response.to.have.status(201);
+      });

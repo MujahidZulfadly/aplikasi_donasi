@@ -1,0 +1,4 @@
+$kind: collection
+order: 3000
+auth:
+  type: noauth

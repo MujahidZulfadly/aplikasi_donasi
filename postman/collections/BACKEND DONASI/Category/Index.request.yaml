@@ -1,0 +1,18 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/category'
+order: 1000
+headers:
+  - key: Accept
+    value: application/json
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('List categories berhasil (200)', function () {
+          pm.response.to.have.status(200);
+      });
+      const json = pm.response.json();
+      if (json && json.data && json.data.data && json.data.data.length > 0) {
+          pm.collectionVariables.set('category_slug', json.data.data[0].slug);
+      }

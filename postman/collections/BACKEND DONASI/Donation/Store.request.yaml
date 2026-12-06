@@ -1,0 +1,26 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/donation'
+order: 2000
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: formdata
+  content:
+    - key: campaignSlug
+      type: text
+      value: '{{campaign_slug}}'
+    - key: amount
+      type: text
+      value: '50000'
+    - key: pray
+      type: text
+      value: Semoga bermanfaat dan berkah
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Create donation berhasil (200)', function () {
+          pm.response.to.have.status(200);
+      });

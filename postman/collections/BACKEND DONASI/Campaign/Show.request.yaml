@@ -1,0 +1,14 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/campaign/{{campaign_slug}}'
+order: 2000
+headers:
+  - key: Accept
+    value: application/json
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Detail campaign berhasil (200)', function () {
+          pm.response.to.have.status(200);
+      });

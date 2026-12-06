@@ -1,0 +1,20 @@
+$kind: collection
+description: 'RESTful API Backend Donasi Online (Laravel + Passport)'
+variables:
+  - key: base_url
+    value: 'http://localhost:8000'
+    description: Local Laravel server URL
+  - key: token
+    value: ''
+    description: Bearer token otomatis dari Login/Register
+  - key: category_slug
+    value: rumah-ibadah
+    description: Slug category default (otomatis diperbarui oleh Category Index)
+  - key: campaign_slug
+    value: ''
+    description: Slug campaign (otomatis terisi saat menjalankan Campaign Index)
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'

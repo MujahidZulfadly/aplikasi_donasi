@@ -1,0 +1,29 @@
+$kind: http-request
+name: http://localhost:8000/api/register
+description: ""
+url: http://localhost:8000/api/register
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: Mujahid Zulfadly
+      description: ""
+      disabled: false
+    - type: text
+      key: email
+      value: mujahidzulfadli123@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: password
+      description: ""
+      disabled: false
+    - type: text
+      key: password_confirmation
+      value: password
+      description: ""
+      disabled: false
+order: 5000

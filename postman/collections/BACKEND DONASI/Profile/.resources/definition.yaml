@@ -1,0 +1,3 @@
+$kind: collection-folder
+order: 5000
+description: Endpoint profile donatur (memerlukan Bearer token dari Login/Register).

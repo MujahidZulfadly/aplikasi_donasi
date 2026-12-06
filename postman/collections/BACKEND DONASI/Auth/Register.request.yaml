@@ -1,0 +1,38 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/register'
+order: 1000
+auth:
+  type: noauth
+headers:
+  - key: Accept
+    value: application/json
+body:
+  type: formdata
+  content:
+    - key: name
+      type: text
+      value: Donatur Baru
+    - key: email
+      type: text
+      value: donaturbaru@gmail.com
+    - key: password
+      type: text
+      value: password
+    - key: password_confirmation
+      type: text
+      value: password
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Register berhasil (201)', function () {
+          pm.response.to.have.status(201);
+      });
+      const json = pm.response.json();
+      if (json && json.token) {
+          pm.collectionVariables.set('token', json.token);
+          if (pm.environment.name) {
+              pm.environment.set('token', json.token);
+          }
+      }

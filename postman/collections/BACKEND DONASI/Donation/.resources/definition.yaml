@@ -1,0 +1,3 @@
+$kind: collection-folder
+order: 6000
+description: Endpoint donasi & Midtrans webhook handler (index & store memerlukan Bearer token).
